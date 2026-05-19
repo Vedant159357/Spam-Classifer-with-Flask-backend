@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Classifier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #555;
+        }
+        .result {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .spam {
+            background: #ffe0e0;
+            color: #cc0000;
+        }
+        .ham {
+            background: #e0ffe0;
+            color: #007700;
+        }
+    </style>
+</head>
+<body>
+    <h1>📧 Spam Classifier</h1>
+
+    <form method="POST">
+        <textarea name="message" rows="5" placeholder="Type or paste a message here...">{{ message or '' }}</textarea>
+        <button type="submit">Check Message</button>
+    </form>
+
+    {% if result %}
+    <div class="result {{ 'spam' if result == 'SPAM' else 'ham' }}">
+        {{ result }} — {{ probability }} spam probability
+    </div>
+    {% endif %}
+
+</body>
+</html>
